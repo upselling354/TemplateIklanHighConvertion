@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Template Iklan High Conversion — Properti</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --color-bg: #ffffff;
+    --color-bg2: #f7f6f3;
+    --color-bg3: #f0ede8;
+    --color-text: #1a1a18;
+    --color-text2: #5a5a56;
+    --color-text3: #8a8a84;
+    --color-border: rgba(0,0,0,0.10);
+    --color-border2: rgba(0,0,0,0.18);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --color-info-bg: #E6F1FB;
+    --color-info-text: #185FA5;
+    --color-warn-bg: #FAEEDA;
+    --color-warn-text: #633806;
+    --color-suc-bg: #EAF3DE;
+    --color-suc-text: #3B6D11;
+    --color-err-bg: #FCEBEB;
+    --color-err-text: #A32D2D;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #1c1c1a;
+      --color-bg2: #242422;
+      --color-bg3: #2c2c2a;
+      --color-text: #f0ede8;
+      --color-text2: #a8a8a2;
+      --color-text3: #6a6a64;
+      --color-border: rgba(255,255,255,0.10);
+      --color-border2: rgba(255,255,255,0.18);
+      --color-info-bg: #042C53;
+      --color-info-text: #85B7EB;
+      --color-warn-bg: #412402;
+      --color-warn-text: #FAC775;
+      --color-suc-bg: #173404;
+      --color-suc-text: #97C459;
+      --color-err-bg: #501313;
+      --color-err-text: #F09595;
+    }
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--color-bg3);
+    color: var(--color-text);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--color-bg);
+    border-radius: var(--radius-xl);
+    padding: 2rem 1.75rem 2.5rem;
+    border: 0.5px solid var(--color-border);
+  }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--color-text);
+  }
+  .page-sub {
+    font-size: 13px;
+    color: var(--color-text2);
+    margin-bottom: 1.75rem;
+    line-height: 1.6;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .tab {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 99px;
+    border: 0.5px solid var(--color-border2);
+    cursor: pointer;
+    background: var(--color-bg);
+    color: var(--color-text2);
+    transition: all .15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab.active, .tab:hover {
+    border-color: var(--color-text);
+    color: var(--color-text);
+  }
+
+  .section { display: none; }
+  .section.visible { display: block; }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 12px;
+    border-radius: 99px;
+    margin-bottom: 12px;
+  }
+  .badge-gold   { background: #FAEEDA; color: #633806; }
+  .badge-teal   { background: #E1F5EE; color: #0F6E56; }
+  .badge-blue   { background: #E6F1FB; color: #185FA5; }
+  .badge-coral  { background: #FAECE7; color: #993C1D; }
+  .badge-purple { background: #EEEDFE; color: #3C3489; }
+
+  .card {
+    background: var(--color-bg);
+    border: 0.5px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.25rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text2);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    margin-bottom: 12px;
+  }
+
+  .template-block {
+    background: var(--color-bg2);
+    border-left: 3px solid #1D9E75;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--color-text);
+    white-space: pre-line;
+    margin-bottom: 10px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .template-block.danger { border-left-color: #E24B4A; }
+  .template-block.amber  { border-left-color: #EF9F27; }
+  .template-block.blue   { border-left-color: #378ADD; }
+  .template-block.purple { border-left-color: #7F77DD; }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    background: var(--color-info-bg);
+    color: var(--color-info-text);
+    border-radius: var(--radius-md);
+    padding: 2px 8px;
+    margin: 2px 2px 0 0;
+  }
+  .tag.warn { background: var(--color-warn-bg); color: var(--color-warn-text); }
+  .tag.suc  { background: var(--color-suc-bg);  color: var(--color-suc-text); }
+  .tag.err  { background: var(--color-err-bg);  color: var(--color-err-text); }
+
+  .note {
+    font-size: 12px;
+    color: var(--color-text2);
+    margin-top: 8px;
+    line-height: 1.6;
+    padding-left: 4px;
+  }
+
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+
+  .copy-btn {
+    font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+    padding: 4px 12px;
+    border: 0.5px solid var(--color-border2);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    background: var(--color-bg);
+    color: var(--color-text2);
+    float: right;
+    margin-bottom: 6px;
+    transition: background .12s;
+  }
+  .copy-btn:hover { background: var(--color-bg2); }
+
+  .anatomy-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--color-border);
+  }
+  .anatomy-row:last-child { border-bottom: none; }
+  .anatomy-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--color-bg2);
+    border: 0.5px solid var(--color-border2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 500;
+    color: var(--color-text2);
+    flex-shrink: 0;
+  }
+  .anatomy-label { font-size: 13px; font-weight: 500; color: var(--color-text); }
+  .anatomy-desc  { font-size: 12px; color: var(--color-text2); margin-top: 3px; line-height: 1.55; }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pill {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    border: 0.5px solid var(--color-border2);
+    color: var(--color-text2);
+    background: var(--color-bg);
+  }
+
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    font-size: 13px;
+    padding: 6px 0;
+    color: var(--color-text);
+    display: flex; gap: 10px; align-items: flex-start;
+    line-height: 1.55;
+    border-bottom: 0.5px solid var(--color-border);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before { content: "✓"; color: #1D9E75; font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+  .checklist.no li::before { content: "✗"; color: #E24B4A; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="page-title">Template Iklan High Conversion — Properti</p>
+  <p class="page-sub">Formula teruji mendatangkan leads serius, bukan sekadar penasaran. Pilih kategori iklan di bawah.</p>
+
+  <div class="tabs">
+    <button class="tab active" onclick="show('formula', this)">Formula Anatomi</button>
+    <button class="tab" onclick="show('rumah', this)">Rumah Tapak</button>
+    <button class="tab" onclick="show('apartemen', this)">Apartemen</button>
+    <button class="tab" onclick="show('komersial', this)">Komersial/Ruko</button>
+    <button class="tab" onclick="show('investasi', this)">Investasi</button>
+    <button class="tab" onclick="show('dosa', this)">Hindari Ini</button>
+  </div>
+
+  <!-- FORMULA ANATOMI -->
+  <div id="formula" class="section visible">
+    <div class="badge badge-gold">Master Formula</div>
+    <div class="card">
+      <div class="card-title">Anatomi Iklan 7 Lapis (Teruji Konversi Tinggi)</div>
+      <div class="anatomy-row">
+        <div class="anatomy-num">1</div>
+        <div><div class="anatomy-label">Hook — Pancing Rasa Sakit atau Mimpi</div><div class="anatomy-desc">Buka dengan kalimat yang menyentuh kebutuhan nyata: takut kehabisan, mimpi punya rumah sendiri, atau angka spesifik yang mengejutkan. Jangan mulai dengan nama proyek.</div></div>
+      </div>
+      <div class="anatomy-row">
+        <div class="anatomy-num">2</div>
+        <div><div class="anatomy-label">Qualifier — Saring Target Sejak Awal</div><div class="anatomy-desc">Sebutkan siapa yang cocok: "Untuk Anda yang…" — ini membuang penonton salah dan menarik leads yang tepat.</div></div>
+      </div>
+      <div class="anatomy-row">
+        <div class="anatomy-num">3</div>
+        <div><div class="anatomy-label">Bukti Nyata — Angka, Bukan Klaim</div><div class="anatomy-desc">Spesifik: luas, harga, jarak ke fasilitas, cicilan. Hindari kata "strategis" tanpa data jarak konkret.</div></div>
+      </div>
+      <div class="anatomy-row">
+        <div class="anatomy-num">4</div>
+        <div><div class="anatomy-label">Keunggulan Unik (USP)</div><div class="anatomy-desc">Apa satu hal yang tidak dimiliki kompetitor? Bukan fitur umum, tapi keistimewaan yang membuat orang merasa rugi kalau tidak beli.</div></div>
+      </div>
+      <div class="anatomy-row">
+        <div class="anatomy-num">5</div>
+        <div><div class="anatomy-label">Social Proof</div><div class="anatomy-desc">Terjual X unit, X keluarga sudah huni, testimoni singkat. Validasi eksternal menurunkan resistensi pembeli.</div></div>
+      </div>
+      <div class="anatomy-row">
+        <div class="anatomy-num">6</div>
+        <div><div class="anatomy-label">Urgensi Nyata (bukan palsu)</div><div class="anatomy-desc">Sisa unit, batas waktu promo, kenaikan harga. Urgensi palsu ("stok terbatas" setiap hari) merusak kepercayaan.</div></div>
+      </div>
+      <div class="anatomy-row">
+        <div class="anatomy-num">7</div>
+        <div><div class="anatomy-label">CTA Spesifik + Rendah Gesekan</div><div class="anatomy-desc">Satu aksi jelas: WA/telepon langsung dengan konteks. Hindari "hubungi kami" tanpa nomor atau tanpa alasan kenapa harus sekarang.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Kata-Kata Pemancing Leads Berkualitas</div>
+      <div class="grid2">
+        <div>
+          <div class="note" style="margin-bottom:8px;font-weight:500;color:var(--color-text);">Kata yang memfilter leads serius</div>
+          <div class="pill-row">
+            <span class="pill">"Untuk end-user"</span>
+            <span class="pill">"Siap KPR"</span>
+            <span class="pill">"Harga final"</span>
+            <span class="pill">"Bisa survey hari ini"</span>
+            <span class="pill">"Booking fee ringan"</span>
+            <span class="pill">"Tanpa perantara"</span>
+            <span class="pill">"Dp bisa dicicil"</span>
+          </div>
+        </div>
+        <div>
+          <div class="note" style="margin-bottom:8px;font-weight:500;color:var(--color-text);">Kata urgensi berefek tinggi</div>
+          <div class="pill-row">
+            <span class="pill">"Sisa 3 unit"</span>
+            <span class="pill">"Harga developer"</span>
+            <span class="pill">"Sebelum naik harga"</span>
+            <span class="pill">"Promo s.d. [tanggal]"</span>
+            <span class="pill">"Sudah X terjual"</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RUMAH TAPAK -->
+  <div id="rumah" class="section">
+    <div class="badge badge-teal">Template Rumah Tapak</div>
+
+    <div class="card">
+      <div class="card-title">Template A — Hook "Mimpi Punya Rumah"</div>
+      <button class="copy-btn" onclick="copyText('tmpl-a', this)">Salin</button>
+      <div class="template-block" id="tmpl-a">🏡 Sudah lama nabung tapi rumah idaman masih terasa jauh?
+
+Untuk Anda pasangan muda / keluarga kecil yang ingin hunian sendiri tanpa drama KPR ribet:
+
+✅ Rumah 2 lantai, LT 72 m² | LB 90 m²
+✅ 3 Kamar tidur + 2 Kamar mandi
+✅ 5 menit ke pusat kota [Nama Kota], akses TOL langsung
+✅ Cicilan mulai Rp [X] juta/bulan (tenor 30 tahun)
+✅ DP 0% — khusus KPR bersubsidi
+
+Sudah 87 keluarga pilih cluster ini. Tersisa 4 unit di blok terakhir.
+
+Promo free biaya KPR + free canopy berlaku sampai [tanggal].
+
+Ketik "INFO" di WA sekarang → 0812-XXXX-XXXX
+(Balas dalam 5 menit di jam kerja)</div>
+      <div class="note">
+        <span class="tag suc">Filter: pasangan muda</span>
+        <span class="tag">Social proof: 87 keluarga</span>
+        <span class="tag warn">Urgensi: 4 unit + tanggal promo</span>
+        <span class="tag">CTA: trigger kata "INFO"</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Template B — Hook "Investasi + Huni"</div>
+      <button class="copy-btn" onclick="copyText('tmpl-b', this)">Salin</button>
+      <div class="template-block blue" id="tmpl-b">📈 Harga tanah di [Nama Area] naik rata-rata 18% per tahun — tapi masih ada celah untuk masuk sekarang.
+
+Cluster [Nama Proyek] | Harga Pengembang Langsung — tanpa margin agen
+
+• LT 84 m² | LB 96 m² | 3+1 KT
+• 2 menit pintu tol, 10 menit mall [Nama Mall]
+• Fasilitas: kolam renang, CCTV 24 jam, one-gate system
+• Harga hari ini: Rp [X] M (naik per kuartal — terdokumentasi)
+
+ROI sewa estimasi 6–8% / tahun. Cocok dihuni atau dikontrakkan.
+
+Booking sekarang, harga masih Rp [X]. Bulan depan naik Rp [Y] juta.
+
+Chat langsung: wa.me/628XXXXXXXXXX
+(Free konsultasi KPR + simulasi investasi)</div>
+      <div class="note">
+        <span class="tag">Target: investor + end-user</span>
+        <span class="tag warn">Data ROI konkret</span>
+        <span class="tag err">Urgensi: harga naik terdata</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- APARTEMEN -->
+  <div id="apartemen" class="section">
+    <div class="badge badge-blue">Template Apartemen</div>
+
+    <div class="card">
+      <div class="card-title">Template C — Young Professional / Lajang</div>
+      <button class="copy-btn" onclick="copyText('tmpl-c', this)">Salin</button>
+      <div class="template-block purple" id="tmpl-c">🏢 Bosan bayar kos Rp 2 juta/bulan tapi bukan milik sendiri?
+
+Cicilan unit di [Nama Apartemen] bisa mulai Rp 1,9 juta/bulan.*
+
+Untuk Anda profesional muda / mahasiswa pascasarjana yang ingin aset pertama tanpa menyiksa diri:
+
+• Studio / 1 BR — mulai 22 m²
+• Tower [X], lantai [X–X] | View kota / kolam
+• 300 meter dari stasiun MRT [Nama]
+• Furnished basic (kasur, lemari, AC) — bisa langsung huni
+• Sistem keamanan 24 jam, co-working space, rooftop garden
+
+*Simulasi KPR tenor 30 tahun, DP 10%, asumsi bunga saat ini.
+
+Stok terbatas: [X] unit tersedia dari total [Y] unit terjual.
+
+Lihat unit virtual + konsultasi gratis →
+WA 0812-XXXX-XXXX | Ketik "STUDIO"</div>
+      <div class="note">
+        <span class="tag">*Disclaimer angka KPR: penting untuk kepercayaan</span>
+        <span class="tag suc">Virtual tour: turunkan gesekan keputusan</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Template D — Apartemen Investasi Sewa</div>
+      <button class="copy-btn" onclick="copyText('tmpl-d', this)">Salin</button>
+      <div class="template-block" id="tmpl-d">💰 Aset yang bayar cicilan sendiri. Bukan slogan — ini angkanya:
+
+Unit 2BR [Nama Apartemen] | Harga: Rp [X] M
+Sewa pasar area ini: Rp [Y] juta/bulan (data [Platform Sewa], [Bulan Tahun])
+Cicilan KPR estimasi: Rp [Z] juta/bulan
+→ Selisih positif: Rp [A] juta/bulan langsung ke kantong Anda.
+
+Lokasi: [Nama Area] — 5 menit kampus/RS/kawasan industri [Nama]
+Tingkat hunian area ini: >90% sepanjang tahun (verified)
+
+Sudah 23 investor aktif di tower ini — mayoritas dari luar kota, dikelola tim properti manajemen kami.
+
+Mau lihat detail angka + ROI proyeksi 5 tahun?
+Hubungi [Nama Agen] langsung: 0812-XXXX-XXXX (WA/Call)</div>
+      <div class="note">
+        <span class="tag">Target: investor pasif</span>
+        <span class="tag suc">Angka transparan = kepercayaan tinggi</span>
+        <span class="tag warn">Sebutkan sumber data sewa</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- KOMERSIAL -->
+  <div id="komersial" class="section">
+    <div class="badge badge-coral">Template Komersial / Ruko</div>
+
+    <div class="card">
+      <div class="card-title">Template E — Ruko untuk Pebisnis</div>
+      <button class="copy-btn" onclick="copyText('tmpl-e', this)">Salin</button>
+      <div class="template-block amber" id="tmpl-e">🏪 Lokasi bisa membunuh bisnis Anda — atau melipatgandakannya.
+
+Ruko [Nama Kawasan] | Sudut jalan utama [Nama Jalan] — traffic harian [X] kendaraan (data [Sumber])
+
+Spesifikasi:
+• LT [X] m² | LB [X] m² | [X] lantai
+• Lebar muka [X] meter — ideal signage dan parkir
+• Listrik 3 fase tersedia | Internet fiber ready
+• Sertifikat SHM — bisa diagunkan ke bank
+
+Cocok untuk: restoran/kafe, klinik, kantor cabang, minimarket, showroom.
+
+Harga jual: Rp [X] M (atau sewa: Rp [Y] juta/tahun)
+Bandingkan: ruko pojok di [Area Sebelah] sudah Rp [Z] M dengan traffic lebih rendah.
+
+[X] dari [Y] unit sudah sold/tersewa. Tersisa [Z].
+
+Jadwalkan survei langsung hari ini →
+0812-XXXX-XXXX | [Nama Agen]</div>
+      <div class="note">
+        <span class="tag">Data traffic: kredibilitas tinggi untuk pebisnis</span>
+        <span class="tag warn">Perbandingan kompetitor: posisikan value</span>
+        <span class="tag err">CTA: survei fisik — leads komersial wajib lihat langsung</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVESTASI -->
+  <div id="investasi" class="section">
+    <div class="badge badge-purple">Template Investasi / Land</div>
+
+    <div class="card">
+      <div class="card-title">Template F — Tanah Kavling Investasi</div>
+      <button class="copy-btn" onclick="copyText('tmpl-f', this)">Salin</button>
+      <div class="template-block purple" id="tmpl-f">📊 Tahun 2020 harga tanah di [Area] Rp [X]/m². Hari ini: Rp [Y]/m².
+Kenaikan [Z]% dalam 4 tahun — tanpa sewa, tanpa penghuni, tanpa ribet.
+
+Kavling [Nama Cluster] — area paling cepat berkembang di [Kota/Kabupaten]
+
+• Luas tersedia: mulai [X] m²
+• Harga: Rp [A]/m² (developer price, belum naik)
+• SHM Pecah per kavling — proses [X] hari kerja
+• Bebas banjir, bebas sengketa (tersedia dokumen)
+• Akses jalan [X] meter, listrik & PDAM tersedia
+
+Katalis kenaikan harga yang sudah terkonfirmasi:
+→ Pembangunan tol [Nama] — target beroperasi [Tahun]
+→ Kawasan industri [X] — [X] tenaga kerja datang
+
+Modal masuk mulai Rp [X] juta (20% DP, sisanya cicil ke developer).
+
+Untuk Anda yang ingin aset tanah sebelum harga melonjak lagi.
+Chat sekarang untuk pricelist lengkap: 0812-XXXX-XXXX</div>
+      <div class="note">
+        <span class="tag">Data historis harga: bukti paling meyakinkan investor</span>
+        <span class="tag suc">Katalis: alasan kenapa harga naik = masuk akal</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HINDARI INI -->
+  <div id="dosa" class="section">
+    <div class="badge badge-coral">7 Dosa Iklan Properti</div>
+    <div class="card">
+      <div class="card-title">Penyebab Iklan Gagal Konversi</div>
+      <ul class="checklist no">
+        <li>Buka iklan dengan nama proyek. Tidak ada yang peduli nama proyek sebelum mereka peduli masalahnya.</li>
+        <li>Tulis "lokasi strategis" tanpa menyebut jarak konkret ke mana.</li>
+        <li>CTA "hubungi kami untuk info lebih lanjut" tanpa nomor, nama, atau alasan sekarang.</li>
+        <li>Urgensi palsu setiap hari: "stok terbatas!" padahal stok tidak pernah habis.</li>
+        <li>Foto render CGI tanpa satu pun foto kondisi nyata atau unit sample — pembeli curiga.</li>
+        <li>Caption terlalu panjang tanpa jeda baris — wall of text = skip instan di feed.</li>
+        <li>Menyebutkan semua fitur tanpa menyebut satu keunggulan yang membedakan dari kompetitor.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Checklist Sebelum Tayang</div>
+      <ul class="checklist">
+        <li>Ada hook yang menyentuh rasa sakit atau mimpi di 2 kalimat pertama?</li>
+        <li>Ada qualifier — jelas iklan ini untuk siapa?</li>
+        <li>Ada minimal 1 angka spesifik (harga, luas, jarak, cicilan)?</li>
+        <li>Ada social proof (unit terjual, keluarga, testimoni)?</li>
+        <li>Urgensi nyata dan bisa diverifikasi calon pembeli?</li>
+        <li>CTA satu aksi, satu nomor, satu platform?</li>
+        <li>Format mudah di-scan (paragraf pendek, emoji fungsional)?</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('visible');
+    btn.classList.add('active');
+  }
+
+  function copyText(id, btn) {
+    const el = document.getElementById(id);
+    const text = el.innerText || el.textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Tersalin!';
+      setTimeout(() => btn.textContent = 'Salin', 1800);
+    });
+  }
+</script>
+</body>
+</html>
